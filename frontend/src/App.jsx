@@ -10,16 +10,14 @@ import DNAAnalyzer from "./components/DNAAnalyzer";
 import ImageUploader from "./components/ImageUploader";
 
 function App() {
-
   const [darkMode, setDarkMode] = useState(false);
 
   return (
-
     <div className={darkMode ? "container dark" : "container"}>
-
       <Navbar />
 
       <DashboardStats />
+
       <button
         onClick={() => setDarkMode(!darkMode)}
         style={{ marginBottom: "20px" }}
@@ -40,11 +38,8 @@ function App() {
       </div>
 
       <Footer />
-
     </div>
-
   );
-
 }
 
 export default App;

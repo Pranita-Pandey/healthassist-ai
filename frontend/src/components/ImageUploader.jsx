@@ -1,45 +1,40 @@
+
 import { useState } from "react";
 import axios from "axios";
 
 function ImageUploader() {
-
   const [file, setFile] = useState(null);
   const [result, setResult] = useState(null);
 
   const uploadImage = async () => {
-
     if (!file) {
-      alert("Please select an image.");
+      alert("Please select an image first.");
       return;
     }
 
     const formData = new FormData();
-
     formData.append("file", file);
 
     try {
-
       const response = await axios.post(
-        "http://127.0.0.1:8000/upload-image",
-        formData
+        "https://healthassist-ai-p46y.onrender.com/upload-image",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
       );
 
       setResult(response.data);
-
+    } catch (error) {
+      console.error("Upload Error:", error);
+      alert("Error uploading image");
     }
-
-    catch (error) {
-
-      console.log(error);
-
-    }
-
   };
 
   return (
-
     <div>
-
       <h2>📷 Medical Image Analysis</h2>
 
       <input
@@ -51,13 +46,11 @@ function ImageUploader() {
       <br />
 
       <button onClick={uploadImage}>
-        Upload
+        Upload Image
       </button>
 
       {result && (
-
         <div>
-
           <h3>Prediction Results</h3>
 
           <p>
@@ -65,17 +58,12 @@ function ImageUploader() {
           </p>
 
           <p>
-            Confidence: {result.confidence}%
+            Confidence: {result.confidence}
           </p>
-
         </div>
-
       )}
-
     </div>
-
   );
-
 }
 
 export default ImageUploader;
